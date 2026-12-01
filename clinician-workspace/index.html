@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+    <meta name="theme-color" content="#f5f7f6" />
+    <meta name="description" content="MedScribe clinical documentation workspace." />
+    <title>MedScribe · Clinical documentation</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div id="login-view" class="login-layout">
+      <aside class="login-story" aria-label="About MedScribe">
+        <a class="wordmark wordmark-light" href="#sign-in" aria-label="MedScribe home">
+          <span class="brand-mark">M</span><span>MedScribe</span>
+        </a>
+        <div class="story-content">
+          <div class="eyebrow light-eyebrow"><span class="status-dot"></span> A WORKSPACE FOR EVERY VISIT</div>
+          <h1>Care,<br />in focus.</h1>
+          <p>Bring the patient story, clinical context, and next steps together in one clear record.</p>
+          <div class="story-preview" aria-hidden="true">
+            <div class="preview-top"><span>CONSULTATION SUMMARY</span><span class="preview-tag">FOR REVIEW</span></div>
+            <div class="preview-title">One visit, clearly recorded.</div>
+            <div class="preview-rule"></div>
+            <div class="preview-columns"><div><span>PATIENT STORY</span><i></i><i></i><i></i></div><div><span>CLINICAL REVIEW</span><i></i><i></i><i></i></div></div>
+            <div class="preview-foot"><span class="preview-check">✓</span> Structured around the visit and its context</div>
+          </div>
+        </div>
+        <div class="story-foot"><span>Clear notes. Thoughtful review.</span><span>MEDSCRIBE · CLINICIAN WORKSPACE</span></div>
+      </aside>
+
+      <main class="login-main" id="sign-in">
+        <div class="mobile-wordmark wordmark"><span class="brand-mark">M</span><span>MedScribe</span></div>
+        <section class="login-card" aria-labelledby="login-title">
+          <div class="eyebrow"><span class="eyebrow-line"></span> PHYSICIAN PORTAL</div>
+          <h2 id="login-title">Welcome back</h2>
+          <p class="login-intro">Sign in to continue to your documentation workspace.</p>
+          <div class="signin-note"><span class="note-icon">i</span><div><strong>Clinician access</strong><br />Choose your physician profile or enter your account details.</div></div>
+          <form id="login-form" novalidate>
+            <label class="field-label" for="username">Username</label>
+            <div class="input-wrap"><span class="input-icon" aria-hidden="true">◎</span><input id="username" name="username" autocomplete="username" placeholder="e.g. dr.sharma" required /></div>
+            <div class="password-label"><label class="field-label" for="password">Password</label><span class="secure-note"><span>⌑</span> Physician credentials</span></div>
+            <div class="input-wrap"><span class="input-icon" aria-hidden="true">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required /><button id="toggle-password" class="reveal-button" type="button" aria-label="Show password">Show</button></div>
+            <p id="login-error" class="form-error" role="alert" hidden></p>
+            <button class="button button-primary sign-in-button" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
+          </form>
+          <div class="profile-list"><div class="accounts-heading"><span>PHYSICIAN PROFILES</span><span>Choose a profile</span></div>
+            <button type="button" class="account-option" data-profile="dr.sharma"><span class="avatar avatar-green">PS</span><span class="account-copy"><strong>Dr. Priya Sharma</strong><small>General Medicine · dr.sharma</small></span><span class="account-arrow">›</span></button>
+            <button type="button" class="account-option" data-profile="dr.kumar"><span class="avatar avatar-blue">RK</span><span class="account-copy"><strong>Dr. Rahul Kumar</strong><small>Cardiology · dr.kumar</small></span><span class="account-arrow">›</span></button>
+            <button type="button" class="account-option" data-profile="dr.patel"><span class="avatar avatar-amber">AP</span><span class="account-copy"><strong>Dr. Anjali Patel</strong><small>Endocrinology · dr.patel</small></span><span class="account-arrow">›</span></button>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> Confirm all note details in the patient record before saving.</p>
+        </section>
+        <footer class="login-footer">MEDSCRIBE <span>·</span> CLINICAL DOCUMENTATION <span class="footer-version">PHYSICIAN ACCESS</span></footer>
+      </main>
+    </div>
+
+    <div id="app-view" class="app-view" hidden>
+      <header id="app-header" class="app-header"></header>
+      <main id="app-content" class="app-content"></main>
+      <footer class="app-footer"><span>MedScribe <span class="footer-dot">·</span> Clinical Documentation AI</span><span>Clinician review required before chart entry</span></footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
